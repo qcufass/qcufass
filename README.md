@@ -33,10 +33,12 @@ Next.js 15 (App Router, Server Actions) · React 19 · Tailwind CSS v4 · Supaba
 
 2. **Create the database**
 
-   Open your Supabase project → **SQL Editor** → paste the whole of
-   [`supabase/migrations/20261201000000_init.sql`](supabase/migrations/20261201000000_init.sql) → **Run**.
+   Open your Supabase project → **SQL Editor** → paste and run, in order:
 
-   This creates the schema, RLS policies, RPCs and triggers in one go. It is idempotent enough to re-run after edits, but review before running on a populated database.
+   1. [`supabase/migrations/20261201000000_init.sql`](supabase/migrations/20261201000000_init.sql) — schema, RLS policies, RPCs, triggers.
+   2. [`supabase/migrations/20261201000100_grants.sql`](supabase/migrations/20261201000100_grants.sql) — table privileges for `anon` / `authenticated` / `service_role`.
+
+   The grants file matters: RLS filters *rows*, but without GRANTs the API roles cannot touch the tables at all (every request would fail with `42501 permission denied`). It also re-asserts that `profiles` has no table-level UPDATE — only the self-service columns are writable.
 
 3. **Auth settings** (Supabase → Authentication → Providers → Email)
 

@@ -11,6 +11,10 @@
 
 create extension if not exists pgcrypto;
 
+-- Helper functions are defined before some tables they query; defer body checks
+-- until the whole script has run.
+set check_function_bodies = false;
+
 -- ---------------------------------------------------------------------------
 -- enums
 -- ---------------------------------------------------------------------------
